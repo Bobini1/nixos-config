@@ -47,6 +47,20 @@
 
   # Enabling latest linux kernel
   boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelPatches = [
+    {
+      # AMD DRM issue 5339. Remove once the kernel handles RGBA8888 scanout.
+      name = "amdgpu-stop-advertising-unsupported-rgba8888";
+      patch = pkgs.writeText "amdgpu-rgba8888.patch" ''
+        --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
+        +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
+        @@ -54 +53,0 @@ static const uint32_t rgb_formats[] = {
+        -	DRM_FORMAT_RGBA8888,
+        @@ -71 +69,0 @@ static const uint32_t overlay_formats[] = {
+        -	DRM_FORMAT_RGBA8888,
+      '';
+    }
+  ];
 
   boot.kernel.sysctl."kernel.yama.ptrace_scope" = lib.mkOverride 500 0;
 
