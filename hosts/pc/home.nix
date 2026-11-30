@@ -71,9 +71,6 @@
     configFile.kded5rc = {
       "Module-gtkconfig"."autoload" = false;
     };
-    workspace = {
-      lookAndFeel = "org.kde.breezedark.desktop";
-    };
     powerdevil = {
       AC = {
         autoSuspend = {
