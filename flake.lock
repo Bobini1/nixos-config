@@ -960,22 +960,6 @@
     },
     "nixpkgs_8": {
       "locked": {
-        "lastModified": 1782723713,
-        "narHash": "sha256-oPXCU/SSUokcGaJREHibG1CBX3+s/W7orDWQOZDsEeQ=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "b5aa0fbd538984f6e3d201be0005b4463d8b09f8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_9": {
-      "locked": {
         "lastModified": 1785454630,
         "narHash": "sha256-LQy14TZp77TwbQf40gg1V3jo8FwJG0jGDkAH+zRHqg8=",
         "owner": "NixOS",
@@ -993,7 +977,7 @@
     "nur": {
       "inputs": {
         "flake-parts": "flake-parts_3",
-        "nixpkgs": "nixpkgs_8"
+        "nixpkgs": "nixpkgs_7"
       },
       "locked": {
         "lastModified": 1782929037,
@@ -1110,16 +1094,18 @@
     "rhythmgame": {
       "inputs": {
         "flake-utils": "flake-utils_3",
-        "nixpkgs": "nixpkgs_7",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
         "nur": "nur",
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1796032553,
-        "narHash": "sha256-hs2DGf1bXuodDyP3IaFiwFnhGzftYpFb7NRmLbayvU0=",
+        "lastModified": 1796047213,
+        "narHash": "sha256-X+VdGhGOIvGUXC7K36c+wfnncRisAJL/bF/vk97E5tk=",
         "owner": "bobini1",
         "repo": "rhythmgame",
-        "rev": "4d95347e47f6c9e19a0c77249d626c68674450e2",
+        "rev": "095efab85945825a300af03c980b67244cdd4f65",
         "type": "github"
       },
       "original": {
@@ -1236,7 +1222,7 @@
         "firefox-gnome-theme": "firefox-gnome-theme",
         "flake-parts": "flake-parts_4",
         "gnome-shell": "gnome-shell",
-        "nixpkgs": "nixpkgs_9",
+        "nixpkgs": "nixpkgs_8",
         "nur": "nur_2",
         "systems": "systems_5",
         "tinted-kitty": "tinted-kitty",

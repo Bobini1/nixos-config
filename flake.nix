@@ -12,6 +12,7 @@
     stylix.url = "github:danth/stylix";
     flake-parts.url = "github:hercules-ci/flake-parts";
     rhythmgame.url = "github:bobini1/rhythmgame";
+    rhythmgame.inputs.nixpkgs.follows = "nixpkgs";
     #   wsl = {
     #     url = "github:nix-community/NixOS-WSL";
     #     inputs.nixpkgs.follows = "nixpkgs";
