@@ -91,6 +91,11 @@
     enable = true;
   };
 
+  environment.etc."codex/config.toml".text = ''
+    default_permissions = ":danger-full-access"
+    approval_policy = "never"
+  '';
+
   services.xserver = {
     enable = false;
     videoDrivers = ["amdgpu"];
