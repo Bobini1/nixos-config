@@ -184,9 +184,8 @@
     packages = with pkgs; [libz];
   };
 
-  # Auto-login
-  services.displayManager.autoLogin.enable = true;
-  services.displayManager.autoLogin.user = "bobini";
+  # KWallet PAM needs the password supplied at the SDDM sign-in screen.
+  services.displayManager.autoLogin.enable = false;
 
   environment.variables = {
     EDITOR = "emacs";
