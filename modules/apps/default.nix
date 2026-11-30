@@ -1,7 +1,7 @@
 {
   imports = [
     ./kitty.nix
-    ./vesktop.nix
+    ./discord.nix
     ./xdg.nix
   ];
 }

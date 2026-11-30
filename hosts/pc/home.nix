@@ -51,7 +51,6 @@
     nvtopPackages.nvidia
     ffmpeg
     cargo
-    bitwarden-desktop
     easyeffects
     wl-clipboard
     openrgb-with-all-plugins

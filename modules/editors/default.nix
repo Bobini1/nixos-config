@@ -2,6 +2,7 @@
   imports = [
     ./emacs.nix
     ./vscode.nix
-    ./clion.nix
+    #./clion.nix
+    ./codex.nix
   ];
 }

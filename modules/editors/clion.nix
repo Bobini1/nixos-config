@@ -3,7 +3,7 @@
   inputs,
   ...
 }: {
-  home.packages = with inputs.nix-jetbrains-plugins.lib; [
-    (buildIdeWithPlugins pkgs "clion" ["com.github.copilot"])
+  home.packages = with pkgs; [
+    jetbrains.clion
   ];
 }
