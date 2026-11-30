@@ -48,7 +48,7 @@
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
   home.packages = with pkgs; [
-    nvtopPackages.nvidia
+    nvtop
     ffmpeg
     cargo
     easyeffects

@@ -7,6 +7,7 @@
 {
   programs.firefox = {
     enable = true;
+    configPath = ".mozilla/firefox";
     package = pkgs.wrapFirefox pkgs.floorp-bin-unwrapped {
       extraPolicies = {
         DisableTelemetry = true;

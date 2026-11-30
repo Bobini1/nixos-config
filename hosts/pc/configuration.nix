@@ -3,6 +3,7 @@
 # and in the NixOS manual (accessible by running `nixos-help`).
 {
   pkgs,
+  config,
   username,
   inputs,
   lib,
@@ -157,8 +158,6 @@
     };
     pulse.enable = true;
     wireplumber.enable = true;
-    # If you want to use JACK applications, uncomment this
-    jack.enable = true;
   };
 
   security.rtkit.enable = true;
@@ -197,6 +196,7 @@
   # $ nix search wget
 
   environment.systemPackages = with pkgs; [
+    config.services.pipewire.package.jack
     openrgb-with-all-plugins
     timeshift
     kdePackages.polkit-kde-agent-1
