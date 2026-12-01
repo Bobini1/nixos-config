@@ -13,10 +13,6 @@
     flake-parts.url = "github:hercules-ci/flake-parts";
     rhythmgame.url = "github:bobini1/rhythmgame";
     rhythmgame.inputs.nixpkgs.follows = "nixpkgs";
-    #   wsl = {
-    #     url = "github:nix-community/NixOS-WSL";
-    #     inputs.nixpkgs.follows = "nixpkgs";
-    #   };
     emacs-overlay = {
       url = "github:nix-community/emacs-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -50,88 +46,41 @@
     nix-jetbrains-plugins.url = "github:nix-community/nix-jetbrains-plugins";
   };
 
-  outputs = {
-    self,
-    nixpkgs,
-    home-manager,
-    #   wsl,
-    nix-colors,
-    emacs-overlay,
-    nixpkgs-f2k,
-    rhythmgame,
-    plasma-manager,
-    nix4vscode,
-    agenix,
-    nix-jetbrains-plugins,
-    ...
-  } @ inputs: let
-    system = "x86_64-linux";
-    pkgs = nixpkgs.legacyPackages.${system};
-    username = "bobini";
-    e-mail = "tomasz.kalisiak3@gmail.com";
-    default-overlays = {
-      nixpkgs.overlays = [
-        emacs-overlay.overlay
-        nixpkgs-f2k.overlays.window-managers
-        nix4vscode.overlays.default
-      ];
-    };
-  in {
-    nixosConfigurations = {
-      pc = nixpkgs.lib.nixosSystem {
+  outputs =
+    inputs@{ nixpkgs, ... }:
+    let
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
+    in
+    {
+      nixosConfigurations.pc = nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = {
-          inherit inputs username system;
+          inherit inputs;
+          username = "bobini";
         };
-        modules = [
-          ./hosts/pc
-          default-overlays
-          home-manager.nixosModules.home-manager
-          inputs.stylix.nixosModules.stylix
-          agenix.nixosModules.default
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              backupFileExtension = "bak";
-              sharedModules = [
-                plasma-manager.homeModules.plasma-manager
-                inputs.nix-doom-emacs-unstraightened.homeModule
-                agenix.homeManagerModules.default
-              ];
-              extraSpecialArgs = {
-                inherit
-                  username
-                  nix-colors
-                  inputs
-                  e-mail
-                  rhythmgame
-                  ;
-              };
-            };
-            home-manager.users.${username}.imports = [(import ./hosts/pc/home.nix)];
-          }
+        modules = [ ./hosts/pc ];
+      };
+
+      formatter.${system} = pkgs.nixfmt;
+
+      devShells.${system}.default = pkgs.mkShell {
+        NIX_CONFIG = "extra-experimental-features = nix-command flakes repl-flake";
+        packages = with pkgs; [
+          alejandra
+          nixfmt
+          git
+          sops
+          age
+          deadnix
+          nixd
+          statix
         ];
+        name = "dotfiles";
+        shellHook = ''
+          export FLAKE=$(pwd)
+        '';
+        DIRENV_LOG_FORMAT = "";
       };
     };
-    devShells.${system}.default = pkgs.mkShell {
-      NIX_CONFIG = "extra-experimental-features = nix-command flakes repl-flake";
-      packages = with pkgs; [
-        alejandra
-        nixfmt
-        git
-        sops
-        age
-        deadnix
-        nixd
-        statix
-      ];
-      name = "dotfiles";
-      shellHook = ''
-        export FLAKE=$(pwd)
-      '';
-      DIRENV_LOG_FORMAT = "";
-      formatter = pkgs.nixfmt;
-    };
-  };
 }
