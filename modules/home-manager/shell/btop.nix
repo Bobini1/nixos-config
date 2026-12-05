@@ -1,8 +1,8 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
   programs.btop = {
     enable = true;
-    package = pkgs.btop.override { cudaSupport = true; };
+    package = lib.mkDefault (pkgs.btop.override { cudaSupport = true; });
     settings = {
       theme_background = false;
       proc_sorting = "memory";

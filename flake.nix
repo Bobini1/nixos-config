@@ -3,6 +3,10 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixos-wsl = {
+      url = "github:nix-community/NixOS-WSL/main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     stable-nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -60,6 +64,15 @@
           username = "bobini";
         };
         modules = [ ./hosts/pc ];
+      };
+
+      nixosConfigurations.wsl = nixpkgs.lib.nixosSystem {
+        inherit system;
+        specialArgs = {
+          inherit inputs;
+          username = "bobini";
+        };
+        modules = [ ./hosts/wsl ];
       };
 
       formatter.${system} = pkgs.nixfmt;

@@ -1,4 +1,4 @@
-{ username, ... }:
+{ username, inputs, ... }:
 
 {
   imports = [
@@ -16,8 +16,9 @@
     ../../modules/nixos/desktop/plasma.nix
     ../../modules/nixos/services/pipewire.nix
     ../../modules/nixos/programs/steam.nix
-    ../../modules/nixos/home-manager.nix
+    ../../modules/nixos/common.nix
   ];
 
+  home-manager.sharedModules = [ inputs.plasma-manager.homeModules.plasma-manager ];
   home-manager.users.${username}.imports = [ ../../homes/bobini ];
 }

@@ -1,21 +1,10 @@
 {
   inputs,
-  pkgs,
   username,
   ...
 }:
 {
-  environment.systemPackages = with pkgs; [
-    nh
-    nixfmt
-    nixd
-    nix-inspect
-    nix-output-monitor
-  ];
-
   nix = {
-    package = pkgs.lix;
-    nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
     gc = {
       automatic = true;
       dates = "weekly";
@@ -33,10 +22,6 @@
     };
 
     settings = {
-      experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
       system-features = [
         "big-parallel"
         "gccarch-x86-64-v3"
@@ -66,7 +51,6 @@
   environment.sessionVariables.NIX_SSHOPS = "-tt";
 
   nixpkgs = {
-    config.allowUnfree = true;
     overlays = [
       inputs.emacs-overlay.overlay
       inputs.nixpkgs-f2k.overlays.window-managers

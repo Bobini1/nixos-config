@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   home.packages = with pkgs; [
@@ -8,7 +8,7 @@
   programs.doom-emacs = {
     enable = true;
     doomDir = ./.doom.d;
-    emacs = pkgs.emacs-unstable;
+    emacs = lib.mkDefault pkgs.emacs-unstable;
     extraPackages =
       epkgs: with epkgs; [
         vterm-toggle
@@ -17,7 +17,7 @@
   };
 
   services.emacs = {
-    enable = true;
+    enable = lib.mkDefault true;
     client.enable = true;
     startWithUserSession = "graphical";
   };

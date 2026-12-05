@@ -2,7 +2,6 @@
   pkgs,
   config,
   username,
-  inputs,
   lib,
   ...
 }:
@@ -60,7 +59,6 @@
   };
 
   programs.gamescope.env.__GLX_VENDOR_LIBRARY_NAME = "amdgpu";
-  programs.nix-ld.enable = true;
 
   environment.etc."codex/config.toml".text = ''
     default_permissions = ":danger-full-access"
@@ -103,23 +101,6 @@
     };
   };
 
-  time.timeZone = "Europe/Warsaw";
-
-  i18n = {
-    defaultLocale = "pl_PL.UTF-8";
-    extraLocaleSettings = {
-      LC_ADDRESS = "pl_PL.UTF-8";
-      LC_IDENTIFICATION = "pl_PL.UTF-8";
-      LC_MEASUREMENT = "pl_PL.UTF-8";
-      LC_MONETARY = "pl_PL.UTF-8";
-      LC_NAME = "pl_PL.UTF-8";
-      LC_NUMERIC = "pl_PL.UTF-8";
-      LC_PAPER = "pl_PL.UTF-8";
-      LC_TELEPHONE = "pl_PL.UTF-8";
-      LC_TIME = "pl_PL.UTF-8";
-    };
-  };
-
   users.users.${username} = {
     createHome = true;
     isNormalUser = true;
@@ -139,11 +120,9 @@
   services.displayManager.autoLogin.enable = false;
 
   environment.variables = {
-    EDITOR = "emacs";
     MANPAGER = "less -FR";
     PULSE_LATENCY_MSEC = "50";
   };
-  environment.sessionVariables.FLAKE = "/home/bobini/nixos-config";
 
   environment.systemPackages = with pkgs; [
     config.services.pipewire.package.jack
@@ -153,18 +132,7 @@
     kdePackages.ksystemlog
     gparted
     android-tools
-    inputs.agenix.packages.${stdenv.hostPlatform.system}.default
   ];
-
-  programs.java = {
-    enable = true;
-    package = pkgs.openjdk17;
-  };
-
-  programs.gnupg.agent = {
-    enable = true;
-    enableSSHSupport = true;
-  };
 
   services.hardware.openrgb = {
     enable = true;
